@@ -18,7 +18,8 @@ jobs:
           gradle-version: "8.14.3"
       - name: Build
         run: |
-          if [ ! -f settings.gradle.kts ]; then cd "$(dirname "$(find . -name settings.gradle.kts | head -1)")"; fi
+          unzip -o -q "$(ls *.zip | head -1)" -d _proj
+          cd "$(dirname "$(find _proj -type d -name app | head -1)")"
           gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
