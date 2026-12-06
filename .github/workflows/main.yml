@@ -18,7 +18,9 @@ jobs:
           gradle-version: "8.14.3"
       - name: Build
         run: |
-          unzip -o -q "$(ls *.zip | head -1)" -d _proj
+          ZIP="$(find . -name '*.zip' -not -path './_proj/*' | head -1)"
+          echo "Found: $ZIP"
+          unzip -o -q "$ZIP" -d _proj
           cd "$(dirname "$(find _proj -type d -name app | head -1)")"
           gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
